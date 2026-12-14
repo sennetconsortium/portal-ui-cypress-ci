@@ -47,6 +47,7 @@ Cypress.Commands.add('login', (options = { }, name = 'pitt') => {
         cy.setCookie('isAuthenticated', 'true', {domain: URLS.domain.replace('https://', '').replace('/', '')})
         cy.visit(PATHS.home)
         cy.wait(2000)
+        cy.get('.navbar-nav .bi-person-circle').parent().click()
         cy.contains(AUTH.displayname)
     });
    

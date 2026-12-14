@@ -127,7 +127,9 @@ Cypress.Commands.add('bulkDoStepOne', (index, file, actionId= 'Create') => {
     const isMetadata = actionId === 'Metadata'
     if (actionId !== 'Create') {
         if (isMetadata) {
-            cy.get('[href="/edit/bulk/metadata"]').click()
+            cy.get('#app-nav-register').click()
+            cy.wait(WAIT.time)
+            cy.contains('Metadata').click()
 
         } else {
             cy.get(`#nav-dropdown--bulk${actionId}`).click()
@@ -135,8 +137,9 @@ Cypress.Commands.add('bulkDoStepOne', (index, file, actionId= 'Create') => {
         }
 
     } else {
-        cy.get('#nav-dropdown').click()
-        cy.get('#submenu-md-Bulk a').eq(index).click()
+        cy.get('#app-nav-register').as('entityMenu')
+        cy.get('@entityMenu').click()
+        cy.get('.MuiListItemText-root').contains('sources').click()
     }
 
     cy.get('input[type=file]').selectFile(`cypress/fixtures/${file}`, {force: true})

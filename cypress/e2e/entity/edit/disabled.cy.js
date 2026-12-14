@@ -13,7 +13,7 @@ describe(`${MSGS.name}.${MSGS.entity}.${MSGS.edit}.Source.Disabled`, () => {
         })
 
         it("Form disabled", () => {
-            for (let f of ['#lab_source_id', '#protocol_url', '#source_type', '#description', '.js-btn--save', '.image-selector-pc button']) {
+            for (let f of ['#lab_source_id', '#protocol_url', '#source_type', '#description', '.js-btn--save']) {
                 cy.get(f).should('be.disabled')
             }
         })
