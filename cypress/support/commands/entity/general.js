@@ -2,9 +2,9 @@ import { WAIT, SELECTORS, DATA } from "../../../config/constants";
 import {randomIntFromInterval} from "../../../config/util";
 
 Cypress.Commands.add('entityCreateForm', (entity = 'Source', index = 0) => {
-    cy.get('.navbar-collapse .navbar-nav').eq(1).as('mainMenu')
-    cy.get('@mainMenu').find('#nav-dropdown').click()
-    cy.get('@mainMenu').find('#submenu-md-Single a').eq(index).click()
+    cy.get('#app-nav-register').as('mainMenu')
+    cy.get('@mainMenu').click()
+    cy.get('.MuiDrawer-root').contains(entity.toLowerCase()).click()
     cy.url().should('contain', `/edit/${entity.toLowerCase()}?uuid=register`)
 })
 
