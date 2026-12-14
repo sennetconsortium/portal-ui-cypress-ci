@@ -10,7 +10,7 @@ describe(`${MSGS.name}.Clear Browsing`, () => {
         cy.get(SELECTORS.columnToggle.type).click()
         cy.visit(PATHS.search)
         cy.get(SELECTORS.columnToggle.type).should('not.exist')
-        cy.userMenu(2)
+        cy.userMenu('Clear Browsing Data')
         cy.get('.swal2-confirm').click()
         cy.wait(WAIT.time)
         cy.get(SELECTORS.columnToggle.type).should('exist')

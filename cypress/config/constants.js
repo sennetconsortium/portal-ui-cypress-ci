@@ -13,6 +13,7 @@ const SEARCH_TABLE = '.rdt_Table'
 const TABLE_TD = '.rdt_TableCell'
 
 const SELECTORS = {
+    userMenu: '.navbar-nav .bi-person-circle',
     search: '.input-group #search',
     table: {
         checkAll: '[name="Select all rows"]',

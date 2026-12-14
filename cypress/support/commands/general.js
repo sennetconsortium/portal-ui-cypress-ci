@@ -10,7 +10,7 @@
 //
 //
 // -- This is a parent command --
-import {URLS, PATHS, WAIT} from '../../config/constants';
+import {URLS, PATHS, WAIT, SELECTORS} from '../../config/constants';
 import { AUTH } from '../../config/auth';
 
 Cypress.Commands.add('clog', (msg) => {
@@ -47,7 +47,7 @@ Cypress.Commands.add('login', (options = { }, name = 'pitt') => {
         cy.setCookie('isAuthenticated', 'true', {domain: URLS.domain.replace('https://', '').replace('/', '')})
         cy.visit(PATHS.home)
         cy.wait(2000)
-        cy.get('.navbar-nav .bi-person-circle').parent().click()
+        cy.get(SELECTORS.userMenu).parent().click()
         cy.contains(AUTH.displayname)
     });
    
@@ -107,11 +107,9 @@ Cypress.Commands.add('assertValueCopiedToClipboard', value => {
     })
 })
 
-Cypress.Commands.add('userMenu', (index) => {
-    cy.contains(AUTH.displayname).click()
-    cy.get('.navbar-nav:not(.me-auto) .nav-item').eq(1).as('userMenu')
-    cy.get('@userMenu').find('#nav-dropdown--user')
-    cy.get('@userMenu').find('[aria-labelledby="nav-dropdown--user"] a').eq(index).should('be.visible').click()
+Cypress.Commands.add('userMenu', (text) => {
+    cy.get(SELECTORS.userMenu).parent().click()
+    cy.contains(text).click()
 })
 
 
